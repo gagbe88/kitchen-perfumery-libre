@@ -9,8 +9,8 @@ RECIPE = (
     "One 30 ml bottle. Top notes: lavender 0.9 g, mandarin 0.6 g, blackcurrant 0.3 g, petitgrain 0.3 g. "
     "Heart notes: lavender 0.75 g, orange blossom 0.6 g, jasmine 0.3 g. "
     "Base notes: musk 0.6 g, vanilla 0.3 g, cedar 0.15 g, ambergris accord 0.15 g. "
-    "Weigh the base oils in a glass jar and stir for a minute. Add the heart oils, stir, then the top oils last "
-    "so the bright notes stay fresh. Pour in 22 g of perfumer's alcohol, close the jar and swirl gently. "
+    "Weigh the base oils in a glass jar with a 0.1 g scale and stir. Add the heart oils, stir, then the top oils last "
+    "to keep them bright. Pour in 22 g of perfumer's alcohol, close the jar and swirl gently. "
     "Macerate in a dark cupboard for three weeks, shaking every few days. "
     "Chill for a day, filter through a coffee filter into your bottle and label it. "
     "Patch test on your inner wrist and wait 24 hours before wearing. Never use on broken skin."
@@ -19,10 +19,14 @@ MIN_CHARS = 650
 MAX_CHARS = 780
 OUTPUT_DIRS = (Path("/output"), Path("output"))
 GRAM = re.compile(r"(\d+(?:\.\d+)?) g")
+TOOL_GRAMS = ("0.1 g scale",)
 
 
 def gram_total(text: str) -> float:
-    return round(sum(float(amount) for amount in GRAM.findall(text)), 2)
+    cleaned = text
+    for phrase in TOOL_GRAMS:
+        cleaned = cleaned.replace(phrase, "")
+    return round(sum(float(amount) for amount in GRAM.findall(cleaned)), 2)
 
 
 def write_entry(text: str) -> Path:
